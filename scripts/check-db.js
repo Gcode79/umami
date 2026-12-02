@@ -71,7 +71,15 @@ async function checkDatabaseVersion() {
 
 async function applyMigration() {
   if (!process.env.SKIP_DB_MIGRATION) {
-    const directUrl = process.env.DIRECT_DATABASE_URL || process.env.DATABASE_URL;
+    // Migrations need a session-level connection: over the transaction
+    // pooler (port 6543) `prisma migrate deploy` cannot hold its advisory
+    // lock and blocks silently. Prefer DIRECT_DATABASE_URL; otherwise
+    // rewrite the pooler port to the session door (5432) — the same
+    // transformation the production workflow applies before migrating.
+    const directUrl = (process.env.DIRECT_DATABASE_URL || process.env.DATABASE_URL).replace(
+      /:6543\//,
+      ':5432/',
+    );
     console.log(
       execSync('prisma migrate deploy', {
         env: { ...process.env, DATABASE_URL: directUrl },

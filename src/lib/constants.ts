@@ -235,13 +235,13 @@ export const ROLE_PERMISSIONS = {
 
 export const THEME_COLORS = {
   light: {
-    primary: '#2680eb',
-    text: '#838383',
-    line: '#d9d9d9',
-    fill: '#f9f9f9',
+    primary: '#7C63FF',
+    text: '#625F6B',
+    line: '#B8B4C4',
+    fill: '#F4F3F8',
   },
   dark: {
-    primary: '#2680eb',
+    primary: '#7C63FF',
     text: '#7b7b7b',
     line: '#3a3a3a',
     fill: '#191919',
@@ -249,18 +249,18 @@ export const THEME_COLORS = {
 } as const;
 
 export const CHART_COLORS = [
-  '#2680eb',
-  '#9256d9',
-  '#44b556',
-  '#e68619',
-  '#e34850',
-  '#f7bd12',
-  '#01bad7',
-  '#6734bc',
-  '#89c541',
-  '#ffc301',
-  '#ec1562',
-  '#ffec16',
+  '#7C63FF',
+  '#E2492C',
+  '#C04BD9',
+  '#2C4F8C',
+  '#F2B84B',
+  '#5A3BE6',
+  '#8FA2FF',
+  '#B5321A',
+  '#A797FC',
+  '#3A22A8',
+  '#F2A391',
+  '#6C50F6',
 ];
 
 export const DOMAIN_REGEX =

@@ -1,5 +1,17 @@
 :root {
-  --zen-font-family: var(--font-inter), sans-serif;
+  --zen-font-family: var(--font-geist), sans-serif;
+  --zen-font-family-mono: var(--font-geist-mono), monospace;
+}
+
+/* Editorial design tokens, carried over from the Editorial dashboard design:
+   lavender paper surfaces, ink text, hairline rules. Light theme only — the
+   design defines no dark palette, so dark keeps Zen's own surfaces. */
+:root {
+  --zen-surface: #f4f3f8;
+  --zen-surface-raised: #e8e6ef;
+  --zen-fg: #121116;
+  --zen-fg-muted: #625f6b;
+  --zen-border: #b8b4c4;
 }
 
 /* Preserve the brand accent when Zen applies its light or dark theme tokens. */
@@ -7,8 +19,8 @@
 [data-theme="light"],
 [data-theme="dark"],
 .dark {
-  --zen-primary: oklch(62.3% 0.214 259.815);
-  --zen-primary-fg: oklch(98.5% 0 0);
+  --zen-primary: #6c50f6;
+  --zen-primary-fg: #fff;
 }
 
 /* Zen's rem-based typography and spacing assume the browser's default root size. */

@@ -95,6 +95,8 @@ export function FilterEditForm({ websiteId, onChange, onClose }: FilterEditFormP
         flexWrap: 'nowrap',
         scrollbarWidth: 'none',
         WebkitOverflowScrolling: 'touch',
+        minWidth: 0,
+        width: '100%',
       } as const)
     : undefined;
   const mobileTabStyle = isMobile ? ({ flex: '0 0 auto', whiteSpace: 'nowrap' } as const) : undefined;
@@ -105,6 +107,7 @@ export function FilterEditForm({ websiteId, onChange, onClose }: FilterEditFormP
         style={{
           flex: 1,
           minHeight: 0,
+          minWidth: 0,
           gridTemplateRows: 'auto 1fr',
           overflow: 'hidden',
         }}

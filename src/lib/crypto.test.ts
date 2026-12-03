@@ -1,5 +1,5 @@
 import { describe, expect, test, vi } from 'vitest';
-import { decrypt, encrypt, hash, md5, uuid } from './crypto';
+import { decrypt, encrypt, hash, md5, secret, uuid } from './crypto';
 
 describe('encrypt/decrypt', () => {
   test('round-trips a value with the same secret', () => {
@@ -85,5 +85,27 @@ describe('uuid', () => {
     expect(uuid('a')).not.toBe(uuid('b'));
 
     vi.unstubAllEnvs();
+  });
+});
+
+describe('secret placeholder rejection (security hardening 2026-12-03)', () => {
+  test('throws when APP_SECRET is the shipped placeholder', () => {
+    const prev = process.env.APP_SECRET;
+    process.env.APP_SECRET = 'replace-me' + '-with-a-random-string';
+    try {
+      expect(() => secret()).toThrow(/shipped placeholder/);
+    } finally {
+      if (prev === undefined) delete process.env.APP_SECRET; else process.env.APP_SECRET = prev;
+    }
+  });
+
+  test('returns a hash for a real APP_SECRET', () => {
+    const prev = process.env.APP_SECRET;
+    process.env.APP_SECRET = 'a-real-test-secret-value';
+    try {
+      expect(secret()).toBe(hash('a-real-test-secret-value'));
+    } finally {
+      if (prev === undefined) delete process.env.APP_SECRET; else process.env.APP_SECRET = prev;
+    }
   });
 });

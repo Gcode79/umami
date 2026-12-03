@@ -53,8 +53,18 @@ export function md5(...args: string[]) {
   return crypto.createHash('md5').update(args.join('')).digest('hex');
 }
 
+const KNOWN_PLACEHOLDER_SECRETS = new Set([
+  'replace-me-with-a-random-string',
+]);
+
 export function secret() {
-  return hash(process.env.APP_SECRET || process.env.DATABASE_URL);
+  const appSecret = process.env.APP_SECRET;
+  if (appSecret && KNOWN_PLACEHOLDER_SECRETS.has(appSecret)) {
+    throw new Error(
+      'APP_SECRET is set to the shipped placeholder value. Set a random APP_SECRET (openssl rand -hex 32) before starting.',
+    );
+  }
+  return hash(appSecret || process.env.DATABASE_URL);
 }
 
 export function uuid(...args: any) {

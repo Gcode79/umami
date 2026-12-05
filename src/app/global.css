@@ -6,7 +6,7 @@
 /* Editorial design tokens, carried over from the Editorial dashboard design:
    lavender paper surfaces, ink text, hairline rules. Light theme only — the
    design defines no dark palette, so dark keeps Zen's own surfaces. */
-:root {
+[data-theme="light"] {
   --zen-surface: #f4f3f8;
   --zen-surface-raised: #e8e6ef;
   --zen-fg: #121116;

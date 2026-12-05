@@ -47,14 +47,7 @@ export function UpdateNotice({ user, config }) {
   }
 
   return (
-    <Column
-      justifyContent="center"
-      alignItems="center"
-      position="fixed"
-      top="10px"
-      width="100%"
-      style={{ zIndex: 100 }}
-    >
+    <Column justifyContent="center" alignItems="center" width="100%">
       <Row width="600px" style={{ maxWidth: 'calc(100vw - 20px)' }}>
         <Alert style={{ width: '100%' }}>
           <AlertTitle>{t(messages.newVersionAvailable, { version: `v${latest}` })}</AlertTitle>

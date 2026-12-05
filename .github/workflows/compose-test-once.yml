@@ -12,6 +12,8 @@ jobs:
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: security/compose-placeholder-hardening-20261203
 
       - name: Negative leg — missing required secret must refuse with the variable named
         run: |
